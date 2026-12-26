@@ -44,6 +44,7 @@ export default function Experience() {
                     </h3>
                     <p className="mt-2 text-base text-[var(--text-secondary)]">
                       {item.company}
+                      {"via" in item && item.via ? ` · via ${item.via}` : ""}
                     </p>
                     <p className="mt-4 max-w-2xl text-sm leading-7 text-[var(--text-secondary)]">
                       {item.focus}

@@ -10,7 +10,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Dhawal Panchal | AI Engineer",
+  title: "Dhawal Panchal | Senior Software Engineer, AI/ML",
   description:
     "Portfolio for Dhawal Panchal, focused on GenAI systems, agentic workflows, and full-stack engineering.",
 };

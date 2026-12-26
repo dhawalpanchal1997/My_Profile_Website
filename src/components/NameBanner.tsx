@@ -11,7 +11,7 @@ export default function NameBanner() {
           {site.name}
         </h1>
         <p className="text-sm uppercase tracking-[0.24em] text-[var(--text-secondary)]">
-          AI Engineer · {site.location}
+          Senior Software Engineer, AI/ML
         </p>
       </div>
     </section>

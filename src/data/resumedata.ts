@@ -1,9 +1,9 @@
 export const site = {
   name: "Dhawal Panchal",
-  email: "panchaldhawal128@gmail.com",
+  email: "dhawalpanchal12@gmail.com",
   linkedin: "https://www.linkedin.com/in/dhawalpanchalcloud/",
   github: "https://github.com/dhawalpanchal1997",
-  resumeUrl: "https://drive.google.com/file/d/1HS6EfCswNnT9Ux05Qv2zswYtM_2bRmcY/view?usp=sharing",
+  resumeUrl: "/Dhawal_Panchal_Resume.pdf",
   location: "Dallas, TX • Open to Relocate",
 }
 
@@ -177,9 +177,11 @@ export const experience = [
     company: "Kaya Global, Inc",
     location: "Dallas, TX",
     duration: "Sep 2026 – Present",
-    focus: "Agentic onboarding, hiring, and enterprise-assistant platforms",
-    highlights: ["Agentic AI", "RAG + Multi-Agent", "Zoho APIs", "FastAPI + Next.js"],
+    focus: "Agentic RPA, finance automation, and onboarding, hiring, and assistant platforms",
+    highlights: ["Agentic RPA", "RAG + Multi-Agent", "Zoho APIs", "FastAPI + Next.js"],
     points: [
+      "Built an agentic RPA system across web, PDF, SharePoint, and mainframe applications, cutting insurance processing from 1 hour to 5–7 minutes at over 96.5% accuracy.",
+      "Built a multi-entity account consolidation solution on Zoho Books and QuickBooks, automating currency conversion, intercompany eliminations, and financial checks.",
       "Engineered an Agentic Onboarding Platform using Python, FastAPI, and Next.js, automating employee provisioning and training workflows to reduce onboarding time by 40%.",
       "Designed an AI Hiring Assistant leveraging RAG and multi-agent orchestration to evaluate candidate profiles, run contextual match scoring against job specs, and accelerate shortlisting.",
       "Developed a General-Purpose Enterprise AI Assistant integrated with internal and Zoho APIs to automate daily employee workflows, including leave applications, payslip retrieval, and policy Q&A.",
@@ -204,9 +206,10 @@ export const experience = [
   {
     role: "Software Engineer",
     company: "Citi",
+    via: "Kaya Global, Inc",
     location: "Irving, TX",
     duration: "Mar 2025 – Mar 2026",
-    focus: "AI test intelligence platform for enterprise QA",
+    focus: "Enterprise GenAI platform: LangGraph pipelines, RAG, async ingestion",
     highlights: ["LangGraph", "FastAPI", "pgvector Hybrid Search", "Async Fan-out/Fan-in"],
     points: [
       "Architected an enterprise-grade AI test intelligence platform using LLMs, LangGraph, FastAPI, pgvector, and Next.js to modernize end-to-end software testing workflows.",
@@ -262,10 +265,10 @@ export const experience = [
 
 export const education = [
   {
-    degree: "MSc Information Technology and Management",
+    degree: "MS Information Technology Management",
     school: "University of Texas at Dallas",
     period: "Aug 2022 – Aug 2024",
-    honors: "Scholar with High Distinction",
+    honors: "GPA 4.0/4.0 · Scholar with High Distinction",
   },
   {
     degree: "BTech Electronics and Telecommunications",
