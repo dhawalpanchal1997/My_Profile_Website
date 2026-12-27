@@ -25,7 +25,7 @@ export const hero = {
     },
     {
       title: "Measurable outcomes",
-      body: "Results I can put numbers on: dossiers in 5–7 minutes, not 1–2 weeks; test generation in 1–2 minutes, not 15–20.",
+      body: "Results I can put numbers on: dossiers in 5–7 minutes, not 1–2 weeks; test generation in 2 minutes, not 20.",
     },
     {
       title: "Safe by default",
@@ -108,13 +108,13 @@ export const starScenarios = [
     id: "06",
     title: "Parallelized GenAI Test Generation",
     situation:
-      "A user-story-to-test-case workflow needed 15–20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
+      "A user-story-to-test-case workflow needed 20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
     task:
       "Improve coverage, speed, and cost efficiency without losing traceability.",
     action:
       "I redesigned the flow into smaller stages, generated role-based acceptance criteria in one pass, and used an async fan-out/fan-in pattern so scenarios produced test cases in parallel instead of sequentially.",
     result:
-      "Turnaround dropped to 1–2 minutes, coverage rose to 85–90%, and token usage fell from about 8K to 2K per call.",
+      "Turnaround dropped to 2 minutes, coverage rose to 85–90%, and token usage fell from about 8K to 2K per call.",
     impact: "85–90% coverage",
   },
   {
