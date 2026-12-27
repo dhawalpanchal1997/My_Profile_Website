@@ -41,6 +41,19 @@ export const hero = {
 export const starScenarios = [
   {
     id: "01",
+    title: "Agentic RPA for Insurance Case Processing",
+    situation:
+      "Processing one insurance case took about an hour. People read documents, looked up records in web systems, checked business rules, and typed data into mainframe screens.",
+    task:
+      "Prove that one automated workflow could handle a case from end to end, and send uncertain cases to a person.",
+    action:
+      "I built the document extraction, web automation, mainframe automation, and the rules and orchestration that connect them. When the system is unsure or finds a mismatch, the case stops for human review before anything is submitted.",
+    result:
+      "In a proof of concept, processing time dropped from 1 hour to 5–7 minutes per case, at over 96.5% accuracy.",
+    impact: "1 hour to 5–7 min",
+  },
+  {
+    id: "02",
     title: "Account Dossier for Sales Teams",
     situation:
       "Sales teams built target-account dossiers by hand, an estimated 1–2 weeks of one person's time.",
@@ -53,7 +66,7 @@ export const starScenarios = [
     impact: "5–7 min per account",
   },
   {
-    id: "02",
+    id: "03",
     title: "Company General AI Assistant",
     situation:
       "Employees had day-to-day questions spanning many topics and teams, and needed a direct way to get accurate answers.",
@@ -66,7 +79,7 @@ export const starScenarios = [
     impact: "Evidence-backed answers",
   },
   {
-    id: "03",
+    id: "04",
     title: "Hiring Assistant for HR Teams",
     situation:
       "ATS scans filtered candidates by keyword selection and percent match with the job summary, screening out a good pool of talented candidates.",
@@ -79,7 +92,7 @@ export const starScenarios = [
     impact: "Holistic rubric scoring",
   },
   {
-    id: "04",
+    id: "05",
     title: "Built RAG Pipelines for Complex Enterprise Context",
     situation:
       "AI workflows needed reliable context from large, unstructured enterprise assets including model files, code, PDFs, Word docs, spreadsheets, Jira attachments, local storage, and Git repositories.",
@@ -92,7 +105,7 @@ export const starScenarios = [
     impact: "80–90% quality lift",
   },
   {
-    id: "05",
+    id: "06",
     title: "Parallelized GenAI Test Generation",
     situation:
       "A user-story-to-test-case workflow needed 15–20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
@@ -105,7 +118,7 @@ export const starScenarios = [
     impact: "85–90% coverage",
   },
   {
-    id: "06",
+    id: "07",
     title: "Drove Adoption of GenAI Automation Workflows",
     situation:
       "Automation testers were hesitant to adopt the GenAI platform because their release process depended on established NIST and Dyna BDD workflows and multiple intermediate artifacts.",
@@ -118,7 +131,7 @@ export const starScenarios = [
     impact: "40–50% less manual effort",
   },
   {
-    id: "07",
+    id: "08",
     title: "Scaled Zephyr Ingestion Across Millions of Records",
     situation:
       "The Zephyr integration had to synchronize deeply hierarchical data from 5–10 REST and ZQL endpoints across 15+ projects over a six-month window.",
@@ -131,7 +144,7 @@ export const starScenarios = [
     impact: "1–2M records synced",
   },
   {
-    id: "08",
+    id: "09",
     title: "Onboarding AI Assistant",
     situation:
       "New hires join different teams with different roles and experience levels, and each needs training that fits plus help when they get stuck.",
@@ -144,7 +157,7 @@ export const starScenarios = [
     impact: "Personalized training paths",
   },
   {
-    id: "09",
+    id: "10",
     title: "Employee Time Tracking",
     situation:
       "Finance exported timesheets to Excel every week to build reports, project managers tracked hours against project allocation by hand, and nothing validated reported hours against allocation.",
@@ -157,7 +170,7 @@ export const starScenarios = [
     impact: "Automated compliance",
   },
   {
-    id: "10",
+    id: "11",
     title: "Improved Test Data Integrity Across Zephyr and Jira",
     situation:
       "Zephyr and Jira payloads arrived with 50+ nested structures and inconsistent fields, making synchronized test data noisy and hard to trust for reporting.",
@@ -180,7 +193,7 @@ export const experience = [
     focus: "Agentic RPA, finance automation, and onboarding, hiring, and assistant platforms",
     highlights: ["Agentic RPA", "RAG + Multi-Agent", "Zoho APIs", "FastAPI + Next.js"],
     points: [
-      "Built an agentic RPA system across web, PDF, SharePoint, and mainframe applications, cutting insurance processing from 1 hour to 5–7 minutes at over 96.5% accuracy.",
+      "Built an agentic RPA system across web, PDF, SharePoint, and mainframe applications; in a proof of concept, it cut insurance case processing from 1 hour to 5–7 minutes at over 96.5% accuracy.",
       "Built a multi-entity account consolidation solution on Zoho Books and QuickBooks, automating currency conversion, intercompany eliminations, and financial checks.",
       "Engineered an Agentic Onboarding Platform using Python, FastAPI, and Next.js, automating employee provisioning and training workflows to reduce onboarding time by 40%.",
       "Designed an AI Hiring Assistant leveraging RAG and multi-agent orchestration to evaluate candidate profiles, run contextual match scoring against job specs, and accelerate shortlisting.",

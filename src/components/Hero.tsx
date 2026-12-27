@@ -16,7 +16,7 @@ import { hero, site, starScenarios } from "@/data/resumedata";
 export default function Hero() {
   const [activeScenarioIndex, setActiveScenarioIndex] = useState(0);
   const activeScenario = starScenarios[activeScenarioIndex];
-  const proofIds = ["05", "07", "06"];
+  const proofIds = ["06", "08", "07"];
   const proofStrip = proofIds.map(
     (id) => starScenarios.find((scenario) => scenario.id === id)!,
   );
