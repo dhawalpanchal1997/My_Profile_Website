@@ -63,11 +63,11 @@ export default function About() {
                 orchestration that cut LLM response latency from minutes to seconds.
               </p>
               <p>
-                Before that I shipped full-stack products and enterprise integrations —
-                OAuth2/JWT authentication, event-driven AWS Lambda pipelines, and test
-                analytics adopted across teams at Accenture. The through-line is
-                consistent: clear architecture, measurable outcomes, software people
-                use.
+                Before that I built a full-stack platform with payments and event
+                registration for an education nonprofit, and worked on SAP
+                configuration, SQL reporting, and data migration at Accenture. The
+                through-line is consistent: clear architecture, measurable outcomes,
+                software people use.
               </p>
             </div>
           </div>
