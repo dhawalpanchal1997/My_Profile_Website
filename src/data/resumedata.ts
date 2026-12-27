@@ -41,71 +41,6 @@ export const hero = {
 export const starScenarios = [
   {
     id: "01",
-    title: "Parallelized GenAI Test Generation",
-    situation:
-      "A user-story-to-test-case workflow needed 15–20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
-    task:
-      "Improve coverage, speed, and cost efficiency without losing traceability.",
-    action:
-      "I redesigned the flow into smaller stages, generated role-based acceptance criteria in one pass, and used an async fan-out/fan-in pattern so scenarios produced test cases in parallel instead of sequentially.",
-    result:
-      "Turnaround dropped to 1–2 minutes, coverage rose to 85–90%, and token usage fell from about 8K to 2K per call.",
-    impact: "85–90% coverage",
-  },
-  {
-    id: "02",
-    title: "Scaled Zephyr Ingestion Across Millions of Records",
-    situation:
-      "The Zephyr integration had to synchronize deeply hierarchical data from 5–10 REST and ZQL endpoints across 15+ projects over a six-month window.",
-    task:
-      "Build an ingestion layer that could handle 1–2 million records without throttling APIs or slowing downstream reporting.",
-    action:
-      "I built an asynchronous ingestion framework with aiohttp and asyncio, added batched concurrent fetching, reused shared HTTP sessions, and leaned on high-volume ZQL queries to reduce unnecessary endpoint calls.",
-    result:
-      "The integration synchronized 1–2 million records reliably, reduced fetch latency, lowered API overhead, and created a stable base for analytics and traceability at scale.",
-    impact: "1–2M records synced",
-  },
-  {
-    id: "03",
-    title: "Improved Test Data Integrity Across Zephyr and Jira",
-    situation:
-      "Zephyr and Jira payloads arrived with 50+ nested structures and inconsistent fields, making synchronized test data noisy and hard to trust for reporting.",
-    task:
-      "Ensure the integration produced clean, meaningful data for downstream analytics and lifecycle tracking.",
-    action:
-      "I analyzed both payloads, filtered low-value attributes, mapped the fields that mattered for integrity and linkage, and built in-app analytics to expose sync quality, coverage, and traceability gaps.",
-    result:
-      "The integration became a practical TDLC enabler for 50+ testing teams, improving traceability and giving teams cleaner data for decisions and reporting.",
-    impact: "50+ teams supported",
-  },
-  {
-    id: "04",
-    title: "Drove Adoption of GenAI Automation Workflows",
-    situation:
-      "Automation testers were hesitant to adopt the GenAI platform because their release process depended on established NIST and Dyna BDD workflows and multiple intermediate artifacts.",
-    task:
-      "Win stakeholder trust without disrupting delivery timelines or forcing teams to abandon the tools and outputs they depended on.",
-    action:
-      "I partnered directly with testers, captured their non-negotiable workflow needs, mirrored core NIST and Dyna BDD capabilities inside the GenAI platform, and added AI-assisted model comparison and merge support.",
-    result:
-      "The platform gained adoption across 50+ testers, cut manual artifact preparation by 40–50%, and improved model comparison and merge efficiency by 60%.",
-    impact: "40–50% less manual effort",
-  },
-  {
-    id: "05",
-    title: "Built RAG Pipelines for Complex Enterprise Context",
-    situation:
-      "AI workflows needed reliable context from large, unstructured enterprise assets including model files, code, PDFs, Word docs, spreadsheets, Jira attachments, local storage, and Git repositories.",
-    task:
-      "Give the LLM high-quality, grounded context so downstream generation stayed accurate and domain-aware instead of generic or hallucinatory.",
-    action:
-      "I created format-specific RAG and ingestion pipelines with tailored chunking, embeddings, retrieval, cleaning, categorization, and relationship preservation across linked enterprise artifacts.",
-    result:
-      "Output quality improved by 80–90%, and the platform became reliable enough to support large documents, multi-sheet spreadsheets, and cross-linked project data in production workflows.",
-    impact: "80–90% quality lift",
-  },
-  {
-    id: "06",
     title: "Account Dossier for Sales Teams",
     situation:
       "Sales teams built target-account dossiers by hand, an estimated 1–2 weeks of one person's time.",
@@ -118,7 +53,20 @@ export const starScenarios = [
     impact: "5–7 min per account",
   },
   {
-    id: "07",
+    id: "02",
+    title: "Company General AI Assistant",
+    situation:
+      "Employees had day-to-day questions spanning many topics and teams, and needed a direct way to get accurate answers.",
+    task:
+      "Build one assistant that routes each question to the right expertise, backs answers with evidence, and knows when to hand off to a person.",
+    action:
+      "I built a team of specialized AI agents behind a supervisor agent that routes each request to the right one, giving each custom tools, MCP integrations, and documents for thorough answers, with guardrails for PII safety and other risks.",
+    result:
+      "Employees message the bot directly with any query and get an evidence-backed answer, or a handoff to the right point of contact or SME when the bot isn't sure.",
+    impact: "Evidence-backed answers",
+  },
+  {
+    id: "03",
     title: "Hiring Assistant for HR Teams",
     situation:
       "ATS scans filtered candidates by keyword selection and percent match with the job summary, screening out a good pool of talented candidates.",
@@ -131,20 +79,59 @@ export const starScenarios = [
     impact: "Holistic rubric scoring",
   },
   {
-    id: "08",
-    title: "Employee Time Tracking",
+    id: "04",
+    title: "Built RAG Pipelines for Complex Enterprise Context",
     situation:
-      "Finance exported timesheets to Excel every week to build reports, project managers tracked hours against project allocation by hand, and nothing validated reported hours against allocation.",
+      "AI workflows needed reliable context from large, unstructured enterprise assets including model files, code, PDFs, Word docs, spreadsheets, Jira attachments, local storage, and Git repositories.",
     task:
-      "Automate reporting for finance, leads, and PMs, and add a system that validates reported hours.",
+      "Give the LLM high-quality, grounded context so downstream generation stayed accurate and domain-aware instead of generic or hallucinatory.",
     action:
-      "I built a timesheet sync pipeline and curated reports with role-specific KPIs, visuals, and views, plus AI compliance reports for invalid hours, missing timesheets, holiday reporting, and invalid or unapproved leaves, with guardrails for PII safety and other risks.",
+      "I created format-specific RAG and ingestion pipelines with tailored chunking, embeddings, retrieval, cleaning, categorization, and relationship preservation across linked enterprise artifacts.",
     result:
-      "Finance, team leads, and project managers get weekly, monthly, and date-range reports without manual exports, and compliance exceptions surface automatically.",
-    impact: "Automated compliance",
+      "Output quality improved by 80–90%, and the platform became reliable enough to support large documents, multi-sheet spreadsheets, and cross-linked project data in production workflows.",
+    impact: "80–90% quality lift",
   },
   {
-    id: "09",
+    id: "05",
+    title: "Parallelized GenAI Test Generation",
+    situation:
+      "A user-story-to-test-case workflow needed 15–20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
+    task:
+      "Improve coverage, speed, and cost efficiency without losing traceability.",
+    action:
+      "I redesigned the flow into smaller stages, generated role-based acceptance criteria in one pass, and used an async fan-out/fan-in pattern so scenarios produced test cases in parallel instead of sequentially.",
+    result:
+      "Turnaround dropped to 1–2 minutes, coverage rose to 85–90%, and token usage fell from about 8K to 2K per call.",
+    impact: "85–90% coverage",
+  },
+  {
+    id: "06",
+    title: "Drove Adoption of GenAI Automation Workflows",
+    situation:
+      "Automation testers were hesitant to adopt the GenAI platform because their release process depended on established NIST and Dyna BDD workflows and multiple intermediate artifacts.",
+    task:
+      "Win stakeholder trust without disrupting delivery timelines or forcing teams to abandon the tools and outputs they depended on.",
+    action:
+      "I partnered directly with testers, captured their non-negotiable workflow needs, mirrored core NIST and Dyna BDD capabilities inside the GenAI platform, and added AI-assisted model comparison and merge support.",
+    result:
+      "The platform gained adoption across 50+ testers, cut manual artifact preparation by 40–50%, and improved model comparison and merge efficiency by 60%.",
+    impact: "40–50% less manual effort",
+  },
+  {
+    id: "07",
+    title: "Scaled Zephyr Ingestion Across Millions of Records",
+    situation:
+      "The Zephyr integration had to synchronize deeply hierarchical data from 5–10 REST and ZQL endpoints across 15+ projects over a six-month window.",
+    task:
+      "Build an ingestion layer that could handle 1–2 million records without throttling APIs or slowing downstream reporting.",
+    action:
+      "I built an asynchronous ingestion framework with aiohttp and asyncio, added batched concurrent fetching, reused shared HTTP sessions, and leaned on high-volume ZQL queries to reduce unnecessary endpoint calls.",
+    result:
+      "The integration synchronized 1–2 million records reliably, reduced fetch latency, lowered API overhead, and created a stable base for analytics and traceability at scale.",
+    impact: "1–2M records synced",
+  },
+  {
+    id: "08",
     title: "Onboarding AI Assistant",
     situation:
       "New hires join different teams with different roles and experience levels, and each needs training that fits plus help when they get stuck.",
@@ -157,17 +144,30 @@ export const starScenarios = [
     impact: "Personalized training paths",
   },
   {
-    id: "10",
-    title: "Company General AI Assistant",
+    id: "09",
+    title: "Employee Time Tracking",
     situation:
-      "Employees had day-to-day questions spanning many topics and teams, and needed a direct way to get accurate answers.",
+      "Finance exported timesheets to Excel every week to build reports, project managers tracked hours against project allocation by hand, and nothing validated reported hours against allocation.",
     task:
-      "Build one assistant that routes each question to the right expertise, backs answers with evidence, and knows when to hand off to a person.",
+      "Automate reporting for finance, leads, and PMs, and add a system that validates reported hours.",
     action:
-      "I built a team of specialized AI agents behind a supervisor agent that routes each request to the right one, giving each custom tools, MCP integrations, and documents for thorough answers, with guardrails for PII safety and other risks.",
+      "I built a timesheet sync pipeline and curated reports with role-specific KPIs, visuals, and views, plus AI compliance reports for invalid hours, missing timesheets, holiday reporting, and invalid or unapproved leaves, with guardrails for PII safety and other risks.",
     result:
-      "Employees message the bot directly with any query and get an evidence-backed answer, or a handoff to the right point of contact or SME when the bot isn't sure.",
-    impact: "Evidence-backed answers",
+      "Finance, team leads, and project managers get weekly, monthly, and date-range reports without manual exports, and compliance exceptions surface automatically.",
+    impact: "Automated compliance",
+  },
+  {
+    id: "10",
+    title: "Improved Test Data Integrity Across Zephyr and Jira",
+    situation:
+      "Zephyr and Jira payloads arrived with 50+ nested structures and inconsistent fields, making synchronized test data noisy and hard to trust for reporting.",
+    task:
+      "Ensure the integration produced clean, meaningful data for downstream analytics and lifecycle tracking.",
+    action:
+      "I analyzed both payloads, filtered low-value attributes, mapped the fields that mattered for integrity and linkage, and built in-app analytics to expose sync quality, coverage, and traceability gaps.",
+    result:
+      "The integration became a practical TDLC enabler for 50+ testing teams, improving traceability and giving teams cleaner data for decisions and reporting.",
+    impact: "50+ teams supported",
   },
 ]
 
