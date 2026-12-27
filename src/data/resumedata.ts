@@ -226,7 +226,7 @@ export const experience = [
     highlights: ["LangGraph", "FastAPI", "pgvector Hybrid Search", "Async Fan-out/Fan-in"],
     points: [
       "Architected an enterprise-grade AI test intelligence platform using LLMs, LangGraph, FastAPI, pgvector, and Next.js to modernize end-to-end software testing workflows.",
-      "Engineered GenAI pipelines converting Jira, Zephyr, and PRDs into structured Gherkin test cases; re-architected to async fan-out/fan-in processing, cutting generation time from 20 mins to 2 mins and boosting coverage to 90%.",
+      "Engineered GenAI pipelines converting Jira, Zephyr, and PRDs into structured Gherkin test cases; re-architected to async fan-out/fan-in processing, cutting generation time from 20 mins to 2 mins and boosting coverage to 85–90%.",
       "Built multi-format RAG pipelines (PDFs, code, sheets) using OCR, semantic chunking, and pgvector hybrid search to deliver highly contextual test scenarios.",
       "Developed async FastAPI microservices featuring CDC-based data sync, task orchestration, and real-time observability to handle high-volume Jira and Zephyr data ingestion.",
       "Specialized in multi-provider LLM routing, structured output validation, database optimization, and scalable AI-driven QA automation.",

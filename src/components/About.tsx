@@ -58,9 +58,9 @@ export default function About() {
             </p>
             <div className="mt-5 space-y-5 text-base leading-8 text-[var(--text-secondary)]">
               <p>
-                At Kaya Global I build the platform behind production GenAI features:
-                FastAPI services, vector retrieval with pgvector and FAISS, and prompt
-                orchestration that cut LLM response latency from minutes to seconds.
+                At Kaya I build AI agents and the platforms around them: FastAPI
+                services, hybrid retrieval with pgvector, and multi-agent workflows
+                that cut account research from 1–2 weeks to 5–7 minutes.
               </p>
               <p>
                 Before that I built a full-stack platform with payments and event
