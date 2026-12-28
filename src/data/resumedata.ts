@@ -38,10 +38,24 @@ export const hero = {
   ],
 }
 
-export const starScenarios = [
+type StarScenario = {
+  id: string
+  title: string
+  short: string
+  situation: string
+  task: string
+  action: string
+  result: string
+  impact: string
+  note?: string
+  flow: string[]
+}
+
+export const starScenarios: StarScenario[] = [
   {
     id: "01",
     title: "Agentic RPA for Insurance Case Processing",
+    short: "Insurance cases",
     situation:
       "Processing one insurance case took about an hour. People read documents, looked up records in web systems, checked business rules, and typed data into mainframe screens.",
     task:
@@ -51,10 +65,13 @@ export const starScenarios = [
     result:
       "In a proof of concept, processing time dropped from 1 hour to 5–7 minutes per case, at over 96.5% accuracy.",
     impact: "1 hour to 5–7 min",
+    note: "Proof of concept",
+    flow: ["Documents", "Web records", "Rules", "Mainframe"],
   },
   {
     id: "02",
     title: "Account Dossier for Sales Teams",
+    short: "Account dossiers",
     situation:
       "Sales teams built target-account dossiers by hand, an estimated 1–2 weeks of one person's time.",
     task:
@@ -64,10 +81,12 @@ export const starScenarios = [
     result:
       "Dossiers now take 5–7 minutes per target account instead of 1–2 weeks of one person's time, arriving in SharePoint as business-format documents that follow design and marketing guidelines.",
     impact: "5–7 min per account",
+    flow: ["Teams bot", "Research", "Strategy", "SharePoint"],
   },
   {
     id: "03",
     title: "Company General AI Assistant",
+    short: "AI assistant",
     situation:
       "Employees had day-to-day questions spanning many topics and teams, and needed a direct way to get accurate answers.",
     task:
@@ -77,10 +96,12 @@ export const starScenarios = [
     result:
       "Employees message the bot directly with any query and get an evidence-backed answer, or a handoff to the right point of contact or SME when the bot isn't sure.",
     impact: "Evidence-backed answers",
+    flow: ["Question", "Supervisor", "Specialists", "Answer or SME"],
   },
   {
     id: "04",
     title: "Hiring Assistant for HR Teams",
+    short: "Hiring",
     situation:
       "ATS scans filtered candidates by keyword selection and percent match with the job summary, screening out a good pool of talented candidates.",
     task:
@@ -90,10 +111,12 @@ export const starScenarios = [
     result:
       "HR gets a holistic score for technical and non-technical hires alike, with more control over scoring, filtering, and screening, across jobs posted on Zoho Recruit, LinkedIn, and the careers portal.",
     impact: "Holistic rubric scoring",
+    flow: ["Candidate", "Supervisor", "Worker agents", "HR score"],
   },
   {
     id: "05",
     title: "Built RAG Pipelines for Complex Enterprise Context",
+    short: "RAG pipelines",
     situation:
       "AI workflows needed reliable context from large, unstructured enterprise assets including model files, code, PDFs, Word docs, spreadsheets, Jira attachments, local storage, and Git repositories.",
     task:
@@ -103,10 +126,12 @@ export const starScenarios = [
     result:
       "Output quality improved by 80–90%, and the platform became reliable enough to support large documents, multi-sheet spreadsheets, and cross-linked project data in production workflows.",
     impact: "80–90% quality lift",
+    flow: ["Files", "Chunk", "Embed", "Retrieve"],
   },
   {
     id: "06",
     title: "Parallelized GenAI Test Generation",
+    short: "Test generation",
     situation:
       "A user-story-to-test-case workflow needed 20 minutes to generate 30–40 test cases with only 30–40% coverage, while each LLM call consumed about 8K tokens.",
     task:
@@ -116,10 +141,12 @@ export const starScenarios = [
     result:
       "Turnaround dropped to 2 minutes, coverage rose to 85–90%, and token usage fell from about 8K to 2K per call.",
     impact: "85–90% coverage",
+    flow: ["User story", "Criteria", "Parallel calls", "Test cases"],
   },
   {
     id: "07",
     title: "Drove Adoption of GenAI Automation Workflows",
+    short: "Adoption",
     situation:
       "Automation testers were hesitant to adopt the GenAI platform because their release process depended on established NIST and Dyna BDD workflows and multiple intermediate artifacts.",
     task:
@@ -129,10 +156,12 @@ export const starScenarios = [
     result:
       "The platform gained adoption across 50+ testers, cut manual artifact preparation by 40–50%, and improved model comparison and merge efficiency by 60%.",
     impact: "40–50% less manual effort",
+    flow: ["User needs", "BDD support", "AI merge", "Adoption"],
   },
   {
     id: "08",
     title: "Scaled Zephyr Ingestion Across Millions of Records",
+    short: "Zephyr sync",
     situation:
       "The Zephyr integration had to synchronize deeply hierarchical data from 5–10 REST and ZQL endpoints across 15+ projects over a six-month window.",
     task:
@@ -142,10 +171,12 @@ export const starScenarios = [
     result:
       "The integration synchronized 1–2 million records reliably, reduced fetch latency, lowered API overhead, and created a stable base for analytics and traceability at scale.",
     impact: "1–2M records synced",
+    flow: ["Zephyr API", "Async fetch", "Batches", "Synced data"],
   },
   {
     id: "09",
     title: "Onboarding AI Assistant",
+    short: "Onboarding",
     situation:
       "New hires join different teams with different roles and experience levels, and each needs training that fits plus help when they get stuck.",
     task:
@@ -155,10 +186,12 @@ export const starScenarios = [
     result:
       "Every new hire gets a milestone plan built for their role and team, Q&A support at each step, and a check that they understood the module, with corrections when they didn't.",
     impact: "Personalized training paths",
+    flow: ["Role", "Milestones", "Q&A", "Quiz"],
   },
   {
     id: "10",
     title: "Employee Time Tracking",
+    short: "Time tracking",
     situation:
       "Finance exported timesheets to Excel every week to build reports, project managers tracked hours against project allocation by hand, and nothing validated reported hours against allocation.",
     task:
@@ -168,10 +201,12 @@ export const starScenarios = [
     result:
       "Finance, team leads, and project managers get weekly, monthly, and date-range reports without manual exports, and compliance exceptions surface automatically.",
     impact: "Automated compliance",
+    flow: ["Timesheets", "Sync", "AI checks", "Reports"],
   },
   {
     id: "11",
     title: "Improved Test Data Integrity Across Zephyr and Jira",
+    short: "Data cleanup",
     situation:
       "Zephyr and Jira payloads arrived with 50+ nested structures and inconsistent fields, making synchronized test data noisy and hard to trust for reporting.",
     task:
@@ -181,6 +216,7 @@ export const starScenarios = [
     result:
       "The integration became a practical TDLC enabler for 50+ testing teams, improving traceability and giving teams cleaner data for decisions and reporting.",
     impact: "50+ teams supported",
+    flow: ["Payloads", "Filter", "Map fields", "Analytics"],
   },
 ]
 

@@ -20,20 +20,20 @@ export default function About() {
     >
       <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
         <div className="contents lg:grid lg:gap-6">
-          <div className="surface-card relative order-1 overflow-hidden rounded-[2rem] p-4 sm:p-5">
+          <div data-enter="fade" className="surface-card relative order-1 overflow-hidden rounded-[2rem] p-4 sm:p-5">
             <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-sky-300/15 to-transparent" />
             <div className="relative overflow-hidden rounded-[1.5rem] border border-white/10">
               <Image
                 src="/images/profile.png"
                 alt="Dhawal Panchal portrait"
-                width={900}
-                height={1100}
+                width={1254}
+                height={1254}
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
 
-          <div className="surface-card order-3 rounded-[2rem] p-7">
+          <div data-enter="fade" className="surface-card order-3 rounded-[2rem] p-7">
             <p className="text-sm uppercase tracking-[0.26em] text-sky-200/80">
               Education
             </p>
@@ -52,7 +52,7 @@ export default function About() {
         </div>
 
         <div className="contents lg:grid lg:gap-6">
-          <div className="surface-card order-2 rounded-[2rem] p-7">
+          <div data-enter="fade" className="surface-card order-2 rounded-[2rem] p-7">
             <p className="text-sm uppercase tracking-[0.26em] text-sky-200/80">
               Perspective
             </p>
@@ -72,7 +72,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="order-4 grid gap-4 sm:grid-cols-3">
+          <div data-enter="fade" className="order-4 grid gap-4 sm:grid-cols-3">
             {principles.map((principle, index) => (
               <div
                 key={principle}

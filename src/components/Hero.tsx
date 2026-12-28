@@ -1,45 +1,25 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "framer-motion";
-import Image from "next/image";
 import {
-  ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
   Github,
   Linkedin,
   Sparkles,
 } from "lucide-react";
-import { hero, site, starScenarios } from "@/data/resumedata";
+import ProblemReel from "@/components/ProblemReel";
+import { hero, site } from "@/data/resumedata";
 
 export default function Hero() {
-  const [activeScenarioIndex, setActiveScenarioIndex] = useState(0);
-  const activeScenario = starScenarios[activeScenarioIndex];
-  const proofIds = ["06", "08", "07"];
-  const proofStrip = proofIds.map(
-    (id) => starScenarios.find((scenario) => scenario.id === id)!,
-  );
-  const goToPreviousScenario = () => {
-    setActiveScenarioIndex((current) =>
-      current === 0 ? starScenarios.length - 1 : current - 1,
-    );
-  };
-
-  const goToNextScenario = () => {
-    setActiveScenarioIndex((current) => (current + 1) % starScenarios.length);
-  };
-
   return (
     <section className="relative overflow-hidden px-6 pb-20 pt-14 sm:px-8 lg:px-10 lg:pb-28">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_0.98fr] lg:items-start">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12">
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.55, ease: "easeOut" }}
           className="relative"
         >
-
           <div className="pill-label inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-sky-100">
             <Sparkles size={16} className="text-sky-300" />
             Production-grade AI engineer with full-stack depth
@@ -49,136 +29,20 @@ export default function Hero() {
             {site.location}
           </p>
 
-          <h2 className="mt-5 max-w-4xl text-5xl font-semibold tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl [font-family:var(--font-display)]">
+          <h2 className="mt-5 text-5xl font-semibold tracking-[-0.02em] text-white sm:text-6xl lg:text-7xl [font-family:var(--font-display)]">
             Building modern AI products that are fast, useful, and ready for
             production.
           </h2>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
-            {hero.subheadline}
-          </p>
-        </motion.div>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-10 gap-y-8">
+            <p className="max-w-xl text-lg leading-8 text-[var(--text-secondary)]">
+              {hero.subheadline}
+            </p>
 
-        <motion.div
-          initial={{ opacity: 0, x: 26 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 0.08 }}
-          className="relative"
-        >
-          <div className="surface-card relative overflow-hidden rounded-[2rem] p-5 sm:p-6">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.18),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(245,158,11,0.12),transparent_24%)]" />
-            <div className="pointer-events-none absolute right-6 top-6 h-12 w-12 rounded-full border border-sky-300/15 bg-sky-300/10 blur-md" />
-
-            <div className="relative mt-5 grid gap-4">
-              <p className="text-xs uppercase tracking-[0.24em] text-sky-200/80">
-                Glimpse of Problems Solved
-              </p>
-              <div className="rounded-[1.5rem] border border-white/10 bg-white/[0.05] p-5 lg:min-h-[720px]">
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <p className="text-xs uppercase tracking-[0.22em] text-[var(--text-muted)]">
-                      Scenario {activeScenario.id}
-                    </p>
-                    <span className="rounded-full border border-sky-300/20 bg-sky-300/10 px-3 py-1 text-xs font-medium text-sky-100">
-                      {activeScenario.impact}
-                    </span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Previous STAR scenario"
-                      onClick={goToPreviousScenario}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white transition hover:bg-white/[0.08]"
-                    >
-                      <ArrowLeft size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next STAR scenario"
-                      onClick={goToNextScenario}
-                      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white transition hover:bg-white/[0.08]"
-                    >
-                      <ArrowRight size={16} />
-                    </button>
-                  </div>
-                </div>
-
-                <motion.div
-                  key={activeScenario.id}
-                  aria-live="polite"
-                  initial={false}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
-                  className="mt-3"
-                >
-                  <p className="mt-3 text-lg font-semibold text-white">
-                    {activeScenario.title}
-                  </p>
-
-                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div className="hidden rounded-2xl border border-white/10 bg-slate-950/45 p-4 sm:block">
-                      <p className="text-xs uppercase tracking-[0.2em] text-sky-200/80">
-                        Situation
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                        {activeScenario.situation}
-                      </p>
-                    </div>
-                    <div className="hidden rounded-2xl border border-white/10 bg-slate-950/45 p-4 sm:block">
-                      <p className="text-xs uppercase tracking-[0.2em] text-sky-200/80">
-                        Task
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                        {activeScenario.task}
-                      </p>
-                    </div>
-                    <div className="hidden rounded-2xl border border-white/10 bg-slate-950/45 p-4 sm:block">
-                      <p className="text-xs uppercase tracking-[0.2em] text-sky-200/80">
-                        Action
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                        {activeScenario.action}
-                      </p>
-                    </div>
-                    <div className="rounded-2xl border border-white/10 bg-slate-950/45 p-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-sky-200/80">
-                        Result
-                      </p>
-                      <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                        {activeScenario.result}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-
-                <div className="mt-5 flex items-center gap-0.5">
-                  {starScenarios.map((scenario, index) => (
-                    <button
-                      key={scenario.id}
-                      type="button"
-                      aria-label={`Show scenario ${scenario.id}`}
-                      aria-pressed={index === activeScenarioIndex}
-                      onClick={() => setActiveScenarioIndex(index)}
-                      className="group inline-flex h-6 min-w-0 max-w-6 flex-1 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-sky-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-                    >
-                      <span
-                        className={`h-2.5 rounded-full transition ${
-                          index === activeScenarioIndex
-                            ? "w-8 bg-sky-300"
-                            : "w-2.5 bg-white/20 group-hover:bg-white/35"
-                        }`}
-                      />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="relative mt-5 flex flex-wrap gap-2 lg:flex-nowrap">
+            <div className="flex flex-wrap gap-2">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-300 to-cyan-200 px-3.5 py-2 text-sm font-semibold text-slate-950 shadow-[0_14px_30px_rgba(56,189,248,0.24)] transition hover:from-sky-200 hover:to-cyan-100 hover:text-slate-950 focus-visible:text-slate-950"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-gradient-to-r from-sky-300 to-cyan-200 px-3.5 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_14px_30px_rgba(56,189,248,0.24)] transition hover:from-sky-200 hover:to-cyan-100 hover:text-slate-950 focus-visible:text-slate-950"
               >
                 Explore Projects
                 <ArrowUpRight size={16} />
@@ -187,7 +51,7 @@ export default function Hero() {
                 href={site.resumeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-white/[0.10]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/[0.12] bg-white/[0.06] px-3.5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/[0.10]"
               >
                 Open Resume
                 <ArrowUpRight size={16} />
@@ -196,7 +60,7 @@ export default function Hero() {
                 href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-2 text-sm text-white transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-2.5 text-sm text-white transition hover:bg-white/[0.08]"
               >
                 <Github size={16} />
                 GitHub
@@ -205,7 +69,7 @@ export default function Hero() {
                 href={site.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-2 text-sm text-white transition hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-2.5 text-sm text-white transition hover:bg-white/[0.08]"
               >
                 <Linkedin size={16} />
                 LinkedIn
@@ -217,25 +81,9 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut", delay: 0.16 }}
-          className="rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-5 lg:col-span-2"
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.08 }}
         >
-          <p className="text-xs uppercase tracking-[0.24em] text-sky-200/80">
-            What I Optimize For
-          </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {hero.optimizeFor.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-2xl border border-white/10 bg-slate-950/50 p-4"
-              >
-                <p className="text-sm font-semibold text-white">{item.title}</p>
-                <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
+          <ProblemReel />
         </motion.div>
       </div>
     </section>

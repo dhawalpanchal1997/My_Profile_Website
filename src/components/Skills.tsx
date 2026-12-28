@@ -133,12 +133,14 @@ export default function Skills() {
       subtitle="What I build with, how I ship it, and how I run it in production — organized by area instead of hidden behind an effect."
     >
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {skillGroups.map((group) => {
+        {skillGroups.map((group, index) => {
           const Icon = group.icon;
 
           return (
             <article
               key={group.title}
+              data-enter="tags"
+              style={{ "--i": index % 3 } as React.CSSProperties}
               className="rounded-[1.7rem] border border-white/10 bg-white/[0.05] p-5"
             >
               <div className="flex items-center gap-3">
@@ -151,10 +153,11 @@ export default function Skills() {
               </div>
 
               <div className="mt-4 flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
+                {group.skills.map((skill, order) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-white/[0.08] bg-slate-950/55 px-3 py-2 text-sm text-[var(--text-secondary)]"
+                    style={{ "--order": order } as React.CSSProperties}
+                    className="tag rounded-full border border-white/[0.08] bg-slate-950/55 px-3 py-2 text-sm text-[var(--text-secondary)]"
                   >
                     {skill}
                   </span>

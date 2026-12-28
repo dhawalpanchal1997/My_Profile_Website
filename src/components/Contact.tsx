@@ -34,7 +34,7 @@ export default function Contact() {
       subtitle="I’m open to software engineering roles, AI product work, and conversations around scalable systems."
       className="pb-20"
     >
-      <div className="surface-card grid grid-cols-1 gap-6 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+      <div data-enter="rise" className="surface-card grid grid-cols-1 gap-6 rounded-[2rem] p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div className="min-w-0">
           <div className="pill-label inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-sky-100">
             <Send size={15} />
