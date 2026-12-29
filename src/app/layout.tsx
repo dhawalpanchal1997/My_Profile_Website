@@ -2,6 +2,7 @@ import "../styles/globals.css";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { MotionConfig } from "framer-motion";
+import { site } from "@/data/resumedata";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,10 +10,16 @@ const inter = Inter({
   display: "swap",
 });
 
+const title = `${site.name} | ${site.jobTitle}`;
+const description =
+  "Dhawal Panchal is a senior AI/ML software engineer in Dallas, building agentic workflows, RAG systems, and full-stack platforms.";
+
 export const metadata: Metadata = {
-  title: "Dhawal Panchal | Senior Software Engineer, AI/ML",
-  description:
-    "Portfolio for Dhawal Panchal, focused on GenAI systems, agentic workflows, and full-stack engineering.",
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  openGraph: { type: "website", url: "/", siteName: site.name, title, description },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({

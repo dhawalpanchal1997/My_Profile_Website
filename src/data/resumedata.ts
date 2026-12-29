@@ -1,5 +1,7 @@
 export const site = {
   name: "Dhawal Panchal",
+  url: "https://dhawalpanchal.vercel.app",
+  jobTitle: "Senior Software Engineer, AI/ML",
   email: "dhawalpanchal12@gmail.com",
   linkedin: "https://www.linkedin.com/in/dhawalpanchalcloud/",
   github: "https://github.com/dhawalpanchal1997",
