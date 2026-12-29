@@ -17,6 +17,7 @@ for (const [path, url] of [["/", SITE], ["/projects", `${SITE}/projects`]]) {
   assert.ok(html.includes('<meta name="twitter:card" content="summary_large_image"/>'), `${path}: twitter:card`);
   assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(html), `${path}: noindex`);
   if (path === "/") {
+    assert.ok(html.includes('<meta name="google-site-verification" content="O2fh6rkrsFEgrkv01_lMfLNxQROJgLQTwTjDKiMxK20"/>'), "Google verification");
     const person = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.equal(person["@type"], "Person");
     assert.equal(person.url, SITE);

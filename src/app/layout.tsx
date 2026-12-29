@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   description,
   openGraph: { type: "website", url: "/", siteName: site.name, title, description },
   twitter: { card: "summary_large_image", title, description },
+  // Google Search Console ownership; removing it ends the verification.
+  verification: { google: "O2fh6rkrsFEgrkv01_lMfLNxQROJgLQTwTjDKiMxK20" },
 };
 
 export default function RootLayout({
