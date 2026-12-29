@@ -31,7 +31,7 @@ export default function Projects() {
             key={project.title}
             data-enter="rise"
             style={{ "--i": (index + 1) % 2 } as React.CSSProperties}
-            className={`surface-card lift rounded-[2rem] p-6 sm:p-7 ${
+            className={`surface-card gold-card rim-light lift rounded-[2rem] p-6 sm:p-7 ${
               index === 0 ? "lg:col-span-2" : ""
             }`}
           >

@@ -12,8 +12,12 @@ import { hero, site } from "@/data/resumedata";
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden px-6 pb-20 pt-14 sm:px-8 lg:px-10 lg:pb-28">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12">
+    <section className="relative px-6 pb-20 pt-14 sm:px-8 lg:px-10 lg:pb-28">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-12">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-0 top-28 h-48 w-full max-w-2xl rounded-full bg-amber-500/15 blur-[120px]"
+        />
         <motion.div
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
@@ -82,7 +86,12 @@ export default function Hero() {
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.08 }}
+          className="relative"
         >
+          <div aria-hidden="true" className="pointer-events-none absolute -inset-6">
+            <div className="absolute left-0 top-0 h-2/3 w-1/2 rounded-full bg-amber-500/10 blur-[100px]" />
+            <div className="absolute bottom-0 right-0 h-2/3 w-1/2 rounded-full bg-sky-400/10 blur-[100px]" />
+          </div>
           <ProblemReel />
         </motion.div>
       </div>

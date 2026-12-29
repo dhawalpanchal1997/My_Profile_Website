@@ -3,6 +3,9 @@
 @theme {
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.4615;
+  /* Warm gold accent: 500 for ambient glows, 400 for crisp borders and rim lights. */
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
 }
 
 :root {
@@ -20,7 +23,8 @@
   --text-muted: #708198;
   --accent: #7dd3fc;
   --accent-strong: #38bdf8;
-  --accent-warm: #f59e0b;
+  --accent-warm: var(--color-amber-500);
+  --accent-warm-rim: var(--color-amber-400);
   --shadow-xl: 0 30px 80px rgba(2, 6, 23, 0.45);
 }
 
@@ -367,13 +371,50 @@ body {
 /* Entrances. EnterMotion marks an element with data-entered when it scrolls into view.
    `backwards` hides an element during its delay; nothing stays applied after it ends. */
 .lift {
-  transition: translate 250ms ease-out, border-color 250ms ease-out;
+  transition: translate 250ms ease-out;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .lift:hover {
     translate: 0 -6px;
-    border-color: rgba(125, 211, 252, 0.35);
+  }
+}
+
+/* Warm light on cards. Keep this after .surface-card and .lift: it overrides both.
+   These are plain rules because unlayered .surface-card beats hover: utilities. */
+.gold-card {
+  position: relative;
+  transition: translate 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+.rim-light::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-warm-rim) 50%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  pointer-events: none;
+}
+
+.gold-card:has(:focus-visible) {
+  border-color: color-mix(in srgb, var(--accent-warm-rim) 40%, transparent);
+  box-shadow: var(--shadow-xl), 0 0 30px -5px rgba(245, 158, 11, 0.15);
+}
+
+.rim-light:is(.motion-on, :has(:focus-visible))::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .gold-card:hover {
+    border-color: color-mix(in srgb, var(--accent-warm-rim) 40%, transparent);
+    box-shadow: var(--shadow-xl), 0 0 30px -5px rgba(245, 158, 11, 0.15);
+  }
+
+  .rim-light:hover::after {
+    opacity: 1;
   }
 }
 

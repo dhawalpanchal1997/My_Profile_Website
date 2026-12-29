@@ -29,7 +29,7 @@ export default function ProblemReel() {
       role="group"
       aria-label="Glimpse of problems solved"
       onPointerDown={() => setAuto(false)}
-      className={`problem-reel surface-card overflow-hidden rounded-[2rem] lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] ${
+      className={`problem-reel surface-card gold-card rim-light overflow-hidden rounded-[2rem] lg:grid lg:grid-cols-[17.5rem_minmax(0,1fr)] ${
         auto && inView ? "motion-on" : ""
       }`}
     >
@@ -53,7 +53,7 @@ export default function ProblemReel() {
                   }}
                   className={`relative min-h-11 w-full rounded-full border px-4 text-left transition lg:rounded-xl lg:border-transparent lg:px-3 lg:py-1.5 ${
                     active
-                      ? "border-transparent text-white"
+                      ? "border-transparent text-amber-200"
                       : "border-white/10 text-slate-300 hover:bg-white/[0.07] hover:text-white"
                   }`}
                 >
@@ -62,18 +62,18 @@ export default function ProblemReel() {
                       layoutId="problem-highlight"
                       aria-hidden
                       transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                      className="absolute -inset-px overflow-hidden rounded-[inherit] border border-sky-300/50 bg-sky-300/15 lg:border-transparent"
+                      className="absolute -inset-px overflow-hidden rounded-[inherit] border border-amber-400/50 bg-amber-500/10"
                     >
                       {auto && (
                         <span
                           onAnimationEnd={() => setSelected((selected + 1) % starScenarios.length)}
-                          className="reel-progress absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-sky-300"
+                          className="reel-progress absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-amber-400"
                         />
                       )}
                     </motion.span>
                   )}
                   <span className="relative block whitespace-nowrap text-sm font-medium">{scenario.short}</span>
-                  <span className={`relative hidden text-[0.8125rem] leading-5 lg:block ${active ? "text-sky-200" : "text-[var(--text-secondary)]"}`}>
+                  <span className={`relative hidden text-[0.8125rem] leading-5 lg:block ${active ? "text-amber-200" : "text-[var(--text-secondary)]"}`}>
                     {scenario.impact}
                     {scenario.note && `, ${scenario.note.toLowerCase()}`}
                   </span>

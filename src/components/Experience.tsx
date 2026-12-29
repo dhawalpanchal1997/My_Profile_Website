@@ -32,7 +32,7 @@ export default function Experience() {
               <span aria-hidden className="job-line absolute left-[5px] top-10 -bottom-[3.75rem] w-0.5 origin-top bg-gradient-to-b from-sky-300/70 to-sky-300/20 group-last:bottom-0 sm:left-[9px]" />
               <span aria-hidden className="job-dot absolute left-0 top-9 h-3 w-3 rounded-full border-2 border-sky-300 bg-[#0b1626] sm:left-1" />
               <article
-                className="surface-card relative overflow-hidden rounded-[2rem] p-6 sm:p-7"
+                className="surface-card gold-card overflow-hidden rounded-[2rem] p-6 sm:p-7"
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.12),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(245,158,11,0.08),transparent_24%)]" />
 
